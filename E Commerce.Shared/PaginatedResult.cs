@@ -1,0 +1,33 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace E_Commerce.Shared
+{
+    public class PaginatedResult<TEntity> 
+    {
+        public PaginatedResult(int pageIndex, int pageSize, int count, IEnumerable<TEntity> data)
+        {
+            PageIndex = pageIndex;
+            PageSize = pageSize;
+            Count = count;
+            Data = data;
+        }
+
+        public int PageIndex { get; set; }
+        public int PageSize { get; set; }
+        public int Count { get; set; }
+        public IEnumerable<TEntity> Data { get; set; } 
+        //public int TotalItems { get; set; }
+        //public int TotalPages => (int)Math.Ceiling((double)TotalItems / PageSize);
+        //public PaginatedResult(int pageIndex, int pageSize, int totalItems)
+        //{
+        //    PageIndex = pageIndex;
+        //    PageSize = pageSize;
+        //    TotalItems = totalItems;
+        //}
+
+    }
+}
