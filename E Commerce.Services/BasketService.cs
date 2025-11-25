@@ -1,6 +1,7 @@
 ﻿using AutoMapper;
 using E_Commerce.Domain.Contracts;
 using E_Commerce.Domain.Entities.BaskctModule;
+using E_Commerce.Services.Exceptions;
 using E_Commerce.Services_Abstraction;
 using E_Commerce.Shared.DTOs.BasketDTOs;
 using System;
@@ -27,11 +28,13 @@ namespace E_Commerce.Services
             return _mapper.Map<BasketDTO>(CreateOrUpdateBasket);
         }
 
-        public async Task<bool> DeleteBasketAsync(string id)=> await _basketRepository.DeleteBasketAsync(id);
+        public async Task<bool> DeleteBasketAsync(string BasketId) => await _basketRepository.DeleteBasketAsync(BasketId);
 
-        public async Task<BasketDTO> GetBasketAsync(string id)
+        public async Task<BasketDTO> GetBasketAsync(string BasketId)
         {
-           var Basket = await _basketRepository.GetBasketAsync(id);
+           var Basket = await _basketRepository.GetBasketAsync(BasketId);
+            if (Basket == null)
+                throw new BasketNotFoundException(BasketId);
             return _mapper.Map<BasketDTO>(Basket);
         }
     }

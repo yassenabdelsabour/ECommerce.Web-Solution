@@ -9,8 +9,8 @@ namespace E_Commerce.Services_Abstraction
 {
     public interface IBasketService
     {
-        Task<BasketDTO> GetBasketAsync(string id);
+        Task<BasketDTO> GetBasketAsync(string BasketId);
         Task<BasketDTO> CreateOrUpdateBasketAsync(BasketDTO basket);
-        Task<bool> DeleteBasketAsync(string id);
+        Task<bool> DeleteBasketAsync(string BasketId);
     }
 }
