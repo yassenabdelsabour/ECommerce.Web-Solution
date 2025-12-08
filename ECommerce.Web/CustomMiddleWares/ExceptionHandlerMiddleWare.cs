@@ -29,7 +29,7 @@ namespace ECommerce.Web.CustomMiddleWares
                     Title = "An UnExpected Error Occured ",
                     Detail = ex.Message,
                     Instance = httpContext.Request.Path,
-                    Status = ex switch
+                    Status = ex switch    
                     {
                         NotFoundException => StatusCodes.Status404NotFound,
                         _=>StatusCodes.Status500InternalServerError,
@@ -42,18 +42,18 @@ namespace ECommerce.Web.CustomMiddleWares
             }
         }
 
-        private static async Task HandleNotFoundEndPointAsync(HttpContext httpContext)
+        private static async Task HandleNotFoundEndPointAsync(HttpContext context)
         {
-            if (httpContext.Response.StatusCode == StatusCodes.Status404NotFound)
+            if (context.Response.StatusCode == StatusCodes.Status404NotFound&&!context.Response.HasStarted)
             {
                 var Problem = new ProblemDetails()
                 {
                     Title = " Error Will Processing The Http Request - Endpoint Not Found ",
                     Status = StatusCodes.Status404NotFound,
-                    Detail = $"Endpoint {httpContext.Request.Path} Not Found",
-                    Instance = httpContext.Request.Path
+                    Detail = $"Endpoint {context.Request.Path} Not Found",
+                    Instance = context.Request.Path
                 };
-                await httpContext.Response.WriteAsJsonAsync(Problem);
+                await context.Response.WriteAsJsonAsync(Problem);
             }
         }
     }
